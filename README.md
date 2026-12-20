@@ -22,8 +22,13 @@ python fotosflow.py
 ```
 
 Isso abre a telinha: **Selecionar pasta** → ajuste a **intensidade**
-(1.0 é o padrão) → **Editar fotos**. As fotos editadas aparecem em
-`<sua pasta>/editadas/`, em JPEG.
+(1.0 é o padrão) → **Editar fotos**. O resultado aparece em
+`<sua pasta>/editadas/`, em JPEG, separado em duas pastas:
+
+- `editadas/fotos prontas/` — fotos editadas e nítidas, prontas para usar.
+- `editadas/para revisar/` — fotos detectadas como borradas/sem foco.
+  Elas também são editadas e recebem uma nitidez extra para parecerem
+  menos borradas, mas ficam separadas para você conferir uma a uma.
 
 Também dá para rodar direto no terminal, sem janela:
 

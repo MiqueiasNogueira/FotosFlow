@@ -14,10 +14,11 @@ from editor import Ajustes, listar_fotos, processar_pasta
 
 def rodar_terminal(pasta: Path, intensidade: float) -> None:
     ajustes = Ajustes(intensidade=intensidade)
-    ok, erros = processar_pasta(
+    prontas, revisar, erros = processar_pasta(
         pasta, ajustes, progresso=lambda i, n, nome: print(f"[{i}/{n}] {nome}")
     )
-    print(f"\nPronto: {ok} foto(s) editada(s) em {pasta / 'editadas'}")
+    print(f"\nPronto: {prontas} foto(s) em editadas/fotos prontas, "
+          f"{revisar} em editadas/para revisar (borradas, com nitidez extra)")
     for erro in erros:
         print("Erro:", erro)
 
@@ -72,8 +73,9 @@ def abrir_janela() -> None:
                                      status_var.set(f"Editando {i} de {n}: {nome}")))
 
         def trabalho():
-            ok, erros = processar_pasta(pasta, Ajustes(intensidade=intensidade_var.get()), progresso)
-            msg = f"Pronto: {ok} foto(s) em {pasta / 'editadas'}"
+            prontas, revisar, erros = processar_pasta(pasta, Ajustes(intensidade=intensidade_var.get()), progresso)
+            msg = (f"Pronto: {prontas} em editadas/fotos prontas, "
+                   f"{revisar} em editadas/para revisar")
             if erros:
                 msg += f"\n{len(erros)} erro(s): " + "; ".join(erros[:3])
             janela.after(0, lambda: (status_var.set(msg), botao.config(state="normal")))
