@@ -19,7 +19,9 @@ Faça o seguinte, sem mudar o comportamento atual da edição:
    (me peça a senha do sudo, não tente contornar).
 3. Teste o modo terminal com uma pasta de teste com 2 ou 3 fotos JPEG:
    `python fotosflow.py --pasta <pasta> --intensidade 1.0`
-   e confirme que a subpasta `editadas/` foi criada com as fotos.
+   e confirme que foram criadas as subpastas `editadas/fotos prontas/`
+   (fotos nitidas) e `editadas/para revisar/` (fotos detectadas como
+   borradas, que recebem nitidez extra).
 4. Se algo falhar, corrija o código mantendo a estrutura atual
    (`editor.py` sem interface, `fotosflow.py` só com janela/terminal)
    e me explique em português simples o que foi corrigido.
