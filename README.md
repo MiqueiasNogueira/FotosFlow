@@ -48,6 +48,11 @@ python fotosflow.py --pasta ~/Fotos/evento --intensidade 1.0
   acerta mais quando as fotos são parecidas.
 - Intensidade menor (0.5) = edição mais suave; maior (1.5) = mais forte.
 - Confira o resultado antes de apagar qualquer original.
+- Foto tirada com a câmera de lado (retrato): o FotosFlow lê a orientação
+  gravada pela câmera (EXIF) e já entrega a foto em pé, sem perda de
+  qualidade. Se a câmera estiver com a rotação automática desligada, a
+  foto vem sem essa marcação e o programa não tem como adivinhar o lado
+  certo — nesse caso, ative a rotação automática no menu da câmera.
 
 ## Estrutura
 
