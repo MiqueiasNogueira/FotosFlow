@@ -36,6 +36,24 @@ Também dá para rodar direto no terminal, sem janela:
 python fotosflow.py --pasta ~/Fotos/evento --intensidade 1.0
 ```
 
+## Preset do Lightroom em lote
+
+Na janela, use **Selecionar preset (.xmp)** e escolha um preset do
+Lightroom: ele é aplicado em todas as fotos da pasta de uma vez, sem
+copiar e colar foto por foto. No terminal:
+
+```bash
+python fotosflow.py --pasta ~/Fotos/culto --preset ~/presets/meu-estilo.xmp
+```
+
+Use `--forca-preset 0.7` para aplicar o preset mais suave (0 a 1).
+São lidos os ajustes principais: exposição, contraste, realces, sombras,
+brancos, pretos, temperatura, matiz, vibração, saturação, claridade,
+textura, nitidez e curva de tons. É uma aproximação fiel do preset, não
+o motor da Adobe: ajustes locais (máscara, pincel) são ignorados, e o
+resultado pode variar um pouco em relação ao Lightroom. Presets em
+formato `.dng` não são lidos aqui; use a versão `.xmp` do pack.
+
 ## Formatos
 
 - JPEG, PNG, WebP, BMP, TIFF: funciona direto.
@@ -58,4 +76,5 @@ python fotosflow.py --pasta ~/Fotos/evento --intensidade 1.0
 
 - `fotosflow.py` — janela (Tkinter) e modo terminal
 - `editor.py` — núcleo da edição automática
+- `preset.py` — leitura e aplicação de preset .xmp em lote
 - `PROMPT_ANTIGRAVITY.md` — prompt pronto para refinar o projeto no Antigravity

@@ -31,6 +31,8 @@ class Ajustes:
     nitidez: float = 1.15
     qualidade_jpeg: int = 92
     limite_nitidez: float = 80.0  # abaixo disso a foto e considerada borrada
+    preset: object = None         # Preset do Lightroom (.xmp) ou None
+    forca_preset: float = 1.0     # 0 a 1
 
 
 def listar_fotos(pasta: Path, incluir_raw: bool = True) -> list[Path]:
@@ -93,6 +95,10 @@ def medir_nitidez(img: Image.Image) -> float:
 
 
 def editar(img: Image.Image, ajustes: Ajustes, borrada: bool = False) -> Image.Image:
+    if ajustes.preset is not None:
+        from preset import aplicar_preset
+
+        img = aplicar_preset(img, ajustes.preset, ajustes.forca_preset)
     img = _balanco_de_branco(img, ajustes.intensidade)
     img = _exposicao_automatica(img, ajustes.intensidade)
     img = ImageEnhance.Contrast(img).enhance(ajustes.contraste)
